@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>임태규 | 금융 SI 풀스택 개발자</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root {
+    --navy: #15171e;
+    --blue: #3b4cff;
+    --purple: #8b5cf6;
+    --green: #16a34a;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-color: #f6f6f8;
+    color: #17181c;
+  }
+  .accent-dot { color: var(--blue); }
+  .card-shadow {
+    box-shadow: 0 20px 40px -18px rgba(20, 22, 30, 0.18);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+  }
+  .card-shadow:hover {
+    box-shadow: 0 28px 55px -15px rgba(20, 22, 30, 0.28);
+    transform: translateY(-6px);
+  }
+  .stripe-banner {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      rgba(255,255,255,0.06),
+      rgba(255,255,255,0.06) 14px,
+      transparent 14px,
+      transparent 28px
+    );
+    background-color: #1d2029;
+  }
+  .badge-circle {
+    background: var(--blue);
+    box-shadow: 0 20px 40px -12px rgba(59, 76, 255, 0.55);
+    transform: rotate(-8deg);
+    transition: transform 0.3s ease;
+  }
+  .badge-circle:hover { transform: rotate(0deg) scale(1.05); }
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .nav-link { position: relative; }
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0;
+    height: 2px;
+    background: var(--blue);
+    transition: width 0.3s ease;
+  }
+  .nav-link:hover::after { width: 100%; }
+  .skill-bar { height: 8px; border-radius: 9999px; }
+  #mobile-menu {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+  }
+  #mobile-menu.open { max-height: 300px; }
+</style>
+</head>
+<body class="antialiased">
+
+<!-- Header + Hero (combined dark block, like reference) -->
+<div class="bg-[color:var(--navy)] text-white">
+  <header class="fixed top-0 left-0 w-full z-50 bg-[color:var(--navy)] border-b border-white/10">
+    <nav class="max-w-6xl mx-auto px-6 py-5 flex items-center justify-between">
+      <a href="#home" class="text-2xl md:text-3xl font-extrabold tracking-tight">
+        임태규<span class="accent-dot">.</span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-8 ml-auto">
+        <ul class="flex items-center gap-8 text-base font-medium text-gray-300">
+          <li><a href="#about" class="nav-link hover:text-white transition">소개</a></li>
+          <li><a href="#skills" class="nav-link hover:text-white transition">기술 스택</a></li>
+          <li><a href="#projects" class="nav-link hover:text-white transition">프로젝트</a></li>
+          <li><a href="#contact" class="nav-link hover:text-white transition">연락처</a></li>
+        </ul>
+
+        <a href="#contact" class="bg-[color:var(--blue)] hover:brightness-110 text-white text-base font-semibold px-6 py-2.5 rounded-full transition">
+          연락하기
+        </a>
+      </div>
+
+      <button id="menu-btn" class="md:hidden text-white" aria-label="메뉴 열기">
+        <svg id="icon-open" class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg id="icon-close" class="w-7 h-7 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </nav>
+
+    <div id="mobile-menu" class="md:hidden bg-[color:var(--navy)] border-t border-white/10">
+      <ul class="flex flex-col gap-1 px-6 py-4 text-gray-300 font-medium">
+        <li><a href="#about" class="block py-2 hover:text-white transition">소개</a></li>
+        <li><a href="#skills" class="block py-2 hover:text-white transition">기술 스택</a></li>
+        <li><a href="#projects" class="block py-2 hover:text-white transition">프로젝트</a></li>
+        <li><a href="#contact" class="block py-2 hover:text-white transition">연락처</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="px-6 pt-32 pb-16 max-w-6xl mx-auto">
+    <div class="fade-in mb-10">
+      <p class="text-lg text-gray-300 mb-1">Hello,</p>
+      <h1 class="text-3xl md:text-5xl font-extrabold leading-tight">
+        저는 임태규입니다. <span class="accent-dot">(aka 개발자)</span>
+      </h1>
+      <p class="mt-4 text-gray-300 max-w-xl">금융 SI 풀스택 개발자 · AX 시대의 AI 코드 에이전트와 함께 성장하는 주니어 개발자</p>
+    </div>
+
+    <div class="stripe-banner rounded-2xl h-64 md:h-80 flex items-end p-8 fade-in">
+      <div class="flex flex-wrap gap-3">
+        <span class="text-xs md:text-sm font-semibold px-4 py-2 rounded-full bg-[color:var(--blue)]/20 border border-[color:var(--blue)]/40 text-blue-300">Java · Spring</span>
+        <span class="text-xs md:text-sm font-semibold px-4 py-2 rounded-full bg-purple-500/20 border border-purple-400/40 text-purple-300">C / C++</span>
+        <span class="text-xs md:text-sm font-semibold px-4 py-2 rounded-full bg-green-500/20 border border-green-400/40 text-green-300">JavaScript</span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Floating badge overlapping hero/content seam -->
+<div class="relative z-10 flex justify-center -mt-8">
+  <a href="#projects" class="badge-circle w-28 h-28 rounded-full flex items-center justify-center text-center text-white text-sm font-bold leading-tight px-3">
+    프로젝트<br>보러가기
+  </a>
+</div>
+
+<!-- About -->
+<section id="about" class="pt-16 pb-24 px-6">
+  <div class="max-w-4xl mx-auto fade-in">
+    <h2 class="text-3xl font-extrabold mb-2 text-center">소개</h2>
+    <div class="w-16 h-1.5 mx-auto rounded-full mb-10 bg-[color:var(--blue)]"></div>
+    <div class="bg-white rounded-2xl card-shadow p-8 md:p-10">
+      <p class="text-gray-600 leading-relaxed text-lg mb-4">
+        금융 SI 분야에서 백엔드부터 프론트엔드까지 폭넓게 다루는 풀스택 개발자입니다.
+        안정성과 정확성이 무엇보다 중요한 금융 시스템을 개발하며, 견고한 코드를 작성하는 습관을 길러왔습니다.
+      </p>
+      <p class="text-gray-600 leading-relaxed text-lg">
+        지금은 AX(AI Transformation) 시대에 맞춰 AI 코드 에이전트와 협업하는 개발 방식을 익히고 있으며,
+        장기적으로는 기술과 팀을 함께 이끄는 <span class="font-semibold text-[color:var(--blue)]">PL/PM</span>으로 성장하는 것이 목표입니다.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Skills -->
+<section id="skills" class="py-24 px-6 bg-white">
+  <div class="max-w-4xl mx-auto fade-in">
+    <h2 class="text-3xl font-extrabold mb-2 text-center">기술 스택</h2>
+    <div class="w-16 h-1.5 mx-auto rounded-full mb-12 bg-[color:var(--blue)]"></div>
+
+    <div class="grid sm:grid-cols-3 gap-6">
+      <div class="bg-white rounded-2xl card-shadow p-6 text-center border-t-4" style="border-color: var(--blue);">
+        <div class="text-3xl mb-3">☕</div>
+        <h3 class="font-bold text-lg mb-2">Java / Spring</h3>
+        <p class="text-gray-500 text-sm mb-4">금융권 백엔드 시스템 개발</p>
+        <div class="w-full bg-gray-100 rounded-full h-2">
+          <div class="skill-bar" style="width: 85%; background: var(--blue);"></div>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl card-shadow p-6 text-center border-t-4" style="border-color: var(--purple);">
+        <div class="text-3xl mb-3">⚙️</div>
+        <h3 class="font-bold text-lg mb-2">C / C++</h3>
+        <p class="text-gray-500 text-sm mb-4">시스템 및 성능 중심 개발</p>
+        <div class="w-full bg-gray-100 rounded-full h-2">
+          <div class="skill-bar" style="width: 70%; background: var(--purple);"></div>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl card-shadow p-6 text-center border-t-4" style="border-color: var(--green);">
+        <div class="text-3xl mb-3">🟨</div>
+        <h3 class="font-bold text-lg mb-2">JavaScript</h3>
+        <p class="text-gray-500 text-sm mb-4">프론트엔드 및 UI 개발</p>
+        <div class="w-full bg-gray-100 rounded-full h-2">
+          <div class="skill-bar" style="width: 75%; background: var(--green);"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Projects -->
+<section id="projects" class="py-24 px-6">
+  <div class="max-w-6xl mx-auto fade-in">
+    <h2 class="text-3xl font-extrabold mb-2 text-center">프로젝트</h2>
+    <div class="w-16 h-1.5 mx-auto rounded-full mb-12 bg-[color:var(--blue)]"></div>
+
+    <div class="grid md:grid-cols-3 gap-8">
+      <!-- Project 1 -->
+      <div class="group bg-white rounded-2xl overflow-hidden card-shadow flex flex-col">
+        <div class="h-40 flex items-center justify-center text-4xl overflow-hidden" style="background: linear-gradient(135deg, var(--blue), #1d2a8c);">
+          <span class="transition-transform duration-500 group-hover:scale-125">🏦</span>
+        </div>
+        <div class="p-6 flex flex-col flex-1">
+          <h3 class="font-bold text-lg mb-2 transition-colors group-hover:text-blue-600">차세대 뱅킹 시스템</h3>
+          <p class="text-gray-500 text-sm mb-4 flex-1">
+            Java Spring 기반 금융 코어 시스템 개발 및 유지보수 프로젝트. 대용량 트랜잭션 처리 로직 구현.
+          </p>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="text-xs px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200">Java</span>
+            <span class="text-xs px-3 py-1 rounded-full bg-purple-50 text-purple-700 border border-purple-200">Spring</span>
+            <span class="text-xs px-3 py-1 rounded-full bg-green-50 text-green-700 border border-green-200">Oracle</span>
+          </div>
+          <a href="#" class="text-sm font-semibold text-[color:var(--blue)] hover:opacity-70 transition">자세히 보기 →</a>
+        </div>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="group bg-white rounded-2xl overflow-hidden card-shadow flex flex-col">
+        <div class="h-40 flex items-center justify-center text-4xl overflow-hidden" style="background: linear-gradient(135deg, var(--purple), #4c1d95);">
+          <span class="transition-transform duration-500 group-hover:scale-125">📊</span>
+        </div>
+        <div class="p-6 flex flex-col flex-1">
+          <h3 class="font-bold text-lg mb-2 transition-colors group-hover:text-purple-600">사내 업무 자동화 도구</h3>
+          <p class="text-gray-500 text-sm mb-4 flex-1">
+            반복 업무를 자동화하는 사내 도구 개발. AI 코드 에이전트를 활용한 개발 생산성 향상 사례 적용.
+          </p>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="text-xs px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200">JavaScript</span>
+            <span class="text-xs px-3 py-1 rounded-full bg-purple-50 text-purple-700 border border-purple-200">Node.js</span>
+          </div>
+          <a href="#" class="text-sm font-semibold text-[color:var(--blue)] hover:opacity-70 transition">자세히 보기 →</a>
+        </div>
+      </div>
+
+      <!-- Project 3 -->
+      <div class="group bg-white rounded-2xl overflow-hidden card-shadow flex flex-col">
+        <div class="h-40 flex items-center justify-center text-4xl overflow-hidden" style="background: linear-gradient(135deg, var(--green), #14532d);">
+          <span class="transition-transform duration-500 group-hover:scale-125">🔧</span>
+        </div>
+        <div class="p-6 flex flex-col flex-1">
+          <h3 class="font-bold text-lg mb-2 transition-colors group-hover:text-green-600">성능 최적화 모듈</h3>
+          <p class="text-gray-500 text-sm mb-4 flex-1">
+            C/C++로 구현된 고성능 연산 모듈 개발. 기존 대비 처리 속도 개선 및 메모리 최적화 진행.
+          </p>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="text-xs px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200">C++</span>
+            <span class="text-xs px-3 py-1 rounded-full bg-green-50 text-green-700 border border-green-200">Linux</span>
+          </div>
+          <a href="#" class="text-sm font-semibold text-[color:var(--blue)] hover:opacity-70 transition">자세히 보기 →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="py-24 px-6 bg-white">
+  <div class="max-w-2xl mx-auto text-center fade-in">
+    <h2 class="text-3xl font-extrabold mb-2">연락처</h2>
+    <div class="w-16 h-1.5 mx-auto rounded-full mb-8 bg-[color:var(--blue)]"></div>
+    <p class="text-gray-500 mb-8">
+      새로운 기회나 협업 제안은 언제든 환영합니다. 편하게 연락 주세요.
+    </p>
+    <div class="bg-[#fafafa] rounded-2xl card-shadow p-8 inline-flex flex-col items-center gap-8">
+      <div class="flex items-center gap-3 text-gray-700">
+        <svg class="w-5 h-5" style="color: var(--blue);" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+        </svg>
+        <span>bigstar99@hanwha.com</span>
+      </div>
+      <a href="mailto:bigstar99@hanwha.com" class="bg-[color:var(--blue)] hover:brightness-110 text-white font-semibold px-10 py-3 rounded-full transition">
+        이메일 보내기
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="py-20 px-6 text-center bg-white border-t border-gray-100">
+  <p class="text-2xl font-extrabold mb-4">임태규<span class="accent-dot">.</span></p>
+  <p class="text-gray-400 text-sm">&copy; 2026 임태규. All rights reserved.</p>
+</footer>
+
+<script>
+  // Mobile menu toggle
+  const menuBtn = document.getElementById('menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const iconOpen = document.getElementById('icon-open');
+  const iconClose = document.getElementById('icon-close');
+
+  menuBtn.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+    iconOpen.classList.toggle('hidden');
+    iconClose.classList.toggle('hidden');
+  });
+
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      iconOpen.classList.remove('hidden');
+      iconClose.classList.add('hidden');
+    });
+  });
+
+  // Scroll reveal animation
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
